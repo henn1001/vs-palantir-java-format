@@ -1,0 +1,60 @@
+#!/bin/bash
+
+# Palantir Java Format wrapper script
+# Downloads and runs the latest available version of palantir-java-format
+
+set -euo pipefail
+IFS=$'\n\t'
+
+# Configuration
+BIN_NAME="palantir-java-format-native"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BIN_FILE="$SCRIPT_DIR/$BIN_NAME.bin"
+GITHUB_API_URL="https://api.github.com/repos/palantir/palantir-java-format/releases/latest"
+MAVEN_BASE_URL="https://repo1.maven.org/maven2/com/palantir/javaformat/palantir-java-format-native"
+
+# Get latest version from GitHub
+get_latest_version() {
+    if command -v jq >/dev/null 2>&1; then
+        curl -s "$GITHUB_API_URL" | jq -r '.tag_name' | sed 's/^v//'
+    else
+        curl -s "$GITHUB_API_URL" | grep '"tag_name"' | cut -d'"' -f4 | sed 's/^v//'
+    fi
+}
+
+# Download the binary
+download_binary() {
+    local version=$1
+    local url="$MAVEN_BASE_URL/$version/$BIN_NAME-$version-nativeImage-linux-glibc_x86-64.bin"
+
+    echo "Downloading $BIN_NAME version $version..."
+    if ! curl -fL -o "$BIN_FILE" "$url"; then
+        echo "Failed to download $BIN_NAME from $url" >&2
+        exit 1
+    fi
+    chmod +x "$BIN_FILE"
+    echo "Downloaded and installed $BIN_NAME version $version"
+}
+
+# Parse --update flag
+UPDATE=false
+args=()
+for arg in "$@"; do
+    [[ "$arg" == "--update" ]] && UPDATE=true && continue
+    args+=("$arg")
+done
+
+# Fetch latest version once
+LATEST_VERSION=$(get_latest_version)
+
+# Download if missing or update requested
+if [ ! -f "$BIN_FILE" ]; then
+    echo "No existing binary found. Downloading latest version..."
+    download_binary "$LATEST_VERSION"
+elif [ "$UPDATE" = true ]; then
+    echo "Update requested. Downloading latest version..."
+    download_binary "$LATEST_VERSION"
+fi
+
+# Execute binary with remaining arguments
+exec "$BIN_FILE" "${args[@]}"

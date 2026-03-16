@@ -1,0 +1,63 @@
+{
+  "name": "palantir-java-format",
+  "displayName": "Palantir Java Format",
+  "description": "Java code formatter using palantir-java-format",
+  "version": "0.5.0",
+  "publisher": "henn1001",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onLanguage:java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Palantir Java Format",
+      "properties": {
+        "palantirJavaFormat.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Palantir Java Format"
+        },
+        "palantirJavaFormat.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the pjf binary. If empty, the extension will try to use the bundled binary or fall back to the system PATH."
+        },
+        "palantirJavaFormat.formatterTogglesEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable support for @formatter:off and @formatter:on toggle comments"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package",
+    "lint": "eslint src --ext ts",
+    "test": "jest",
+    "test:unit": "jest test/formatterToggle.test.ts",
+    "test:integration": "ts-node test/integration.test.ts",
+    "test:coverage": "jest --coverage",
+    "test:all": "npm run test:unit && npm run test:integration"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.0.3",
+    "@types/vscode": "^1.107.0",
+    "@vscode/vsce": "^3.7.1",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
