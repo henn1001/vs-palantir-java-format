@@ -2,7 +2,7 @@
   "name": "palantir-java-format",
   "displayName": "Palantir Java Format",
   "description": "Java code formatter using palantir-java-format",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "publisher": "henn1001",
   "repository": {},
   "license": "UNLICENSED",
@@ -46,18 +46,17 @@
     "lint": "eslint src --ext ts",
     "test": "jest",
     "test:unit": "jest test/formatterToggle.test.ts",
-    "test:integration": "ts-node test/integration.test.ts",
+    "test:integration": "jest test/test_integration_fix.test.ts",
     "test:coverage": "jest --coverage",
-    "test:all": "npm run test:unit && npm run test:integration"
+    "test:all": "jest --runInBand"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.0.3",
-    "@types/vscode": "^1.107.0",
-    "@vscode/vsce": "^3.7.1",
-    "jest": "^30.2.0",
-    "ts-jest": "^29.4.6",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.11",
+    "@types/vscode": "1.107.0",
+    "@vscode/vsce": "^4.1.1",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.3"
   }
 }
